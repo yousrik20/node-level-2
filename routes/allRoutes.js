@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-
+const AuthUser=require('../models/authUserSchema');
 const userController = require("../controllers/userController");
 
 
@@ -16,6 +16,27 @@ router.get('/login',(req,res)=>{
 router.get('/signup',(req,res)=>{
     res.render("auth/signup")
 });
+
+router.post('/signup',async (req,res)=>{
+    console.log(req.body);
+    // New Version in JS 2017
+    try {
+    const result=await AuthUser.create(req.body);
+    console.log(result);
+    
+    } catch (error) {
+        console.log(error);        
+    }
+    
+
+    // Old Version
+    // AuthUser.create(req.body).then((result) => {  
+    //     console.log(result);
+    // }).catch((err)=>{
+    //     console.log(err)
+    // })
+});
+
 // Level 1
 // GET Requst
 
